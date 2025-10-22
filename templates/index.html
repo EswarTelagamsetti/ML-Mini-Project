@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Enter Student Details</h2>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+    {% endif %}
+  {% endwith %}
+
+  <form action="{{ url_for('predict') }}" method="POST" id="predictForm">
+    <div class="grid">
+      <label>Age
+        <input type="number" name="age" min="10" max="80" required>
+      </label>
+
+      <label>Gender
+        <div class="inline">
+          {% for g in gender_options %}
+            <label class="radio">
+              <input type="radio" name="gender" value="{{ g }}" required> {{ g }}
+            </label>
+          {% endfor %}
+        </div>
+      </label>
+
+      <label>Academic Pressure (1-10)
+        <input type="number" name="academic_pressure" min="1" max="10" required>
+      </label>
+
+      <label>Study Satisfaction (1-10)
+        <input type="number" name="study_satisfaction" min="1" max="10" required>
+      </label>
+
+      <label>Sleep Duration
+        <select name="sleep_duration" required>
+          <option value="" disabled selected>Select...</option>
+          {% for s in sleep_options %}
+            <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Dietary Habits
+        <select name="dietary_habits" required>
+          <option value="" disabled selected>Select...</option>
+          {% for d in diet_options %}
+            <option value="{{ d }}">{{ d }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Study Hours
+        <input type="number" name="study_hours" min="0" max="20" required>
+      </label>
+
+      <label>Financial Stress (1-5)
+        <input type="number" name="financial_stress" min="1" max="5" required>
+      </label>
+
+      <label>Suicidal Thoughts
+        <div class="inline">
+          {% for yn in yes_no %}
+            <label class="radio">
+              <input type="radio" name="suicidal_thoughts" value="{{ yn }}" required> {{ yn }}
+            </label>
+          {% endfor %}
+        </div>
+      </label>
+
+      <label>Family History of Mental Illness
+        <div class="inline">
+          {% for yn in yes_no %}
+            <label class="radio">
+              <input type="radio" name="family_history" value="{{ yn }}" required> {{ yn }}
+            </label>
+          {% endfor %}
+        </div>
+      </label>
+    </div>
+
+    <button class="btn" type="submit">Predict</button>
+  </form>
+</div>
+{% endblock %}
